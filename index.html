@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Footprint Calculator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Carbon Tracker</p>
+                <h1>Measure your carbon footprint with easy visual insights</h1>
+                <p class="hero-text">Compare your lifestyle impact against national averages, then reduce it with practical tips and a clear breakdown chart.</p>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span id="worldAverageLabel">World average (daily)</span>
+                    <strong id="worldAverageValue">— kg CO₂</strong>
+                </div>
+                <div class="stat-card">
+                    <span id="recommendedLabel">Recommended (daily)</span>
+                    <strong id="recommendedValue">— kg CO₂</strong>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <section class="calculator-card">
+                <div class="card-header">
+                    <div>
+                        <h2>Footprint calculator</h2>
+                        <p>Enter your energy, travel, food, and waste details to see a visual summary.</p>
+                    </div>
+                    <div class="period-badge">Select period and calculate your footprint</div>
+                </div>
+
+                <form id="calculatorForm" class="calculator-form" novalidate>
+                    <div class="field-group">
+                        <label for="period">Reporting period</label>
+                        <select id="period" aria-label="Select reporting period">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="yearly">Yearly</option>
+                        </select>
+                    </div>
+
+                    <div class="inputs-grid">
+                        <div class="field-group">
+                            <label for="transport">Transport (km)</label>
+                            <input type="number" id="transport" min="0" placeholder="e.g. 10">
+                        </div>
+                        <div class="field-group">
+                            <label for="electricity">Electricity (units)</label>
+                            <input type="number" id="electricity" min="0" placeholder="e.g. 12">
+                            <p class="hint">1 unit = 1 kWh</p>
+                        </div>
+                        <div class="field-group">
+                            <label for="meat">Meat consumption (kg)</label>
+                            <input type="number" id="meat" min="0" placeholder="e.g. 0.5">
+                        </div>
+                        <div class="field-group">
+                            <label for="flights">Flights taken</label>
+                            <input type="number" id="flights" min="0" placeholder="e.g. 0">
+                        </div>
+                        <div class="field-group">
+                            <label for="waste">Waste produced (kg)</label>
+                            <input type="number" id="waste" min="0" placeholder="e.g. 2">
+                        </div>
+                        <div class="field-group">
+                            <label for="water">Water used (liters)</label>
+                            <input type="number" id="water" min="0" placeholder="e.g. 50">
+                        </div>
+                        <div class="field-group full-width">
+                            <label for="shopping">Shopping spend (INR)</label>
+                            <input type="number" id="shopping" min="0" placeholder="e.g. 500">
+                        </div>
+                    </div>
+
+                    <div class="buttons">
+                        <button type="button" id="calculateBtn">Calculate</button>
+                        <button type="button" id="resetBtn">Reset</button>
+                    </div>
+                </form>
+
+                <div class="results-grid">
+                    <article class="result-card">
+                        <h3>Estimated footprint</h3>
+                        <p id="result">Enter values and click Calculate to see your result.</p>
+                    </article>
+                    <article class="result-card">
+                        <h3>Actionable tips</h3>
+                        <p id="tips">Smart changes can reduce your carbon output by up to 30%.</p>
+                    </article>
+                </div>
+
+                <section class="chart-section">
+                    <h3>Footprint comparison</h3>
+                    <p>Visualize your carbon output against the national average and see category contributions.</p>
+                    <div class="charts-layout">
+                        <div class="chart-card">
+                            <canvas id="summaryChart" aria-label="Carbon footprint comparison chart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <canvas id="breakdownChart" aria-label="Carbon footprint breakdown chart"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <aside class="info-panel">
+                <div class="info-card">
+                    <h3>Why measure carbon?</h3>
+                    <p>A carbon footprint helps you identify the biggest sources of emissions in your daily life so you can focus on the most effective changes.</p>
+                </div>
+                <div class="info-card">
+                    <h3>How to reduce impact</h3>
+                    <ul>
+                        <li>Use public transport or cycle.</li>
+                        <li>Switch to energy-efficient lighting.</li>
+                        <li>Eat less meat and waste less food.</li>
+                    </ul>
+                </div>
+                    <div class="assistant-card">
+                        <h3>Gemini Advisor</h3>
+                        <p class="assistant-help">Ask for tips, explanation, or guidance about your carbon footprint.</p>
+                        <div id="assistantMessages" class="assistant-messages"></div>
+                        <textarea id="assistantInput" rows="4" placeholder="Ask about your carbon footprint..."></textarea>
+                        <button type="button" id="assistantSend">Ask Gemini</button>
+                    </div>
+                </aside>
+            </main>
+
+            <script src="js/chart.min.js"></script>
+            <script src="js/script.js"></script>
+        </body>
+        </html>
