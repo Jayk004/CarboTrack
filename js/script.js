@@ -10,6 +10,9 @@ const factors = {
     shopping: 0.5
 };
 
+const apiBaseUrl = (window.CARBOTRACK_API_BASE_URL || "").replace(/\/$/, "");
+const apiUrl = (path) => `${apiBaseUrl}${path}`;
+
 // Fallbacks (kg per year)
 let worldAveragePerYearKg = 4700; // fallback: ~4.7 tCO₂ per person per year -> 4700 kg/year
 let recommendedPerYearKg = 2300; // fallback recommended annual budget ~2300 kg/year (configurable)
@@ -34,7 +37,7 @@ const recommendedValueEl = document.getElementById("recommendedValue");
 // Try to fetch a live world average from Our World in Data (co2 per capita), fallback to default
 async function fetchWorldAverage() {
     try {
-        const resp = await fetch('/api/world-average');
+        const resp = await fetch(apiUrl('/api/world-average'));
         if (!resp.ok) throw new Error('world average proxy failed');
         const data = await resp.json();
         if (data.worldAverageTonsPerYear && typeof data.worldAverageTonsPerYear === 'number') {
@@ -248,7 +251,7 @@ function addGeminiMessage(role, text) {
 }
 
 async function sendToGemini(prompt) {
-    const response = await fetch('/api/gemini', {
+    const response = await fetch(apiUrl('/api/gemini'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt })
